@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelter Login - ShelterSync</title>
+    <link rel="stylesheet" href="css/css_style.css">
+    <link rel="stylesheet" href="css/css_shelter_login.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">🐾</span>
+                <span>ShelterSync - Shelter Portal</span>
+            </div>
+            <a href="index.html" class="btn btn-secondary" style="margin: 0;">← Back to Home</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="login-container">
+        <div class="login-wrapper">
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <div class="form-header">
+                    <h2>🏠 Shelter Login</h2>
+                    <p>Manage your shelter and campaigns</p>
+                </div>
+
+                <form id="shelterLoginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="shelter@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+                    <div class="form-divider">
+                        <span>Don't have an account?</span>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary btn-block" onclick="switchToRegister()">
+                        Create Shelter Account
+                    </button>
+
+                    <button type="button" class="btn-link" onclick="switchToForgot()">
+                        Forgot your password?
+                    </button>
+                </form>
+
+                <div id="loginError" class="error-message" style="display: none;"></div>
+                <div id="loginSuccess" class="success-message" style="display: none;"></div>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="auth-form" id="registerForm" style="display: none;">
+                <div class="form-header">
+                    <h2>📝 Register Your Shelter</h2>
+                    <p>Join ShelterSync and start managing campaigns</p>
+                </div>
+
+                <form id="shelterRegisterForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="shelterName">Shelter Name *</label>
+                            <input type="text" id="shelterName" placeholder="Happy Tails Rescue" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shelterCity">City *</label>
+                            <input type="text" id="shelterCity" placeholder="Ahmedabad" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="shelterEmail">Email Address *</label>
+                            <input type="email" id="shelterEmail" placeholder="contact@shelter.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shelterPhone">Phone Number</label>
+                            <input type="tel" id="shelterPhone" placeholder="+91 XXXXXXXXXX">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shelterPassword">Password *</label>
+                        <input type="password" id="shelterPassword" placeholder="Min 6 characters" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shelterConfirmPassword">Confirm Password *</label>
+                        <input type="password" id="shelterConfirmPassword" placeholder="Confirm your password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shelterAddress">Address</label>
+                        <textarea id="shelterAddress" placeholder="Full address" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shelterDescription">About Your Shelter</label>
+                        <textarea id="shelterDescription" placeholder="Tell us about your shelter..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+
+                    <button type="button" class="btn-link" onclick="switchToLogin()">
+                        Already have an account? Sign in
+                    </button>
+                </form>
+
+                <div id="registerError" class="error-message" style="display: none;"></div>
+                <div id="registerSuccess" class="success-message" style="display: none;"></div>
+            </div>
+
+            <!-- Forgot Password Form -->
+            <div class="auth-form" id="forgotForm" style="display: none;">
+                <div class="form-header">
+                    <h2>🔐 Reset Password</h2>
+                    <p>Enter your email to receive reset instructions</p>
+                </div>
+
+                <form id="shelterForgotForm">
+                    <div class="form-group">
+                        <label for="forgotEmail">Email Address</label>
+                        <input type="email" id="forgotEmail" placeholder="shelter@example.com" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Send Reset Link</button>
+
+                    <button type="button" class="btn-link" onclick="switchToLogin()">
+                        Back to login
+                    </button>
+                </form>
+
+                <div id="forgotError" class="error-message" style="display: none;"></div>
+                <div id="forgotSuccess" class="success-message" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="login-info">
+            <h3>✨ Why Join ShelterSync?</h3>
+            <ul>
+                <li>🎯 Create emergency fundraising campaigns</li>
+                <li>📊 Track donations and adoption metrics</li>
+                <li>🐕 Manage your shelter's dogs</li>
+                <li>📈 Interactive analytics and graphs</li>
+                <li>💬 Connect with potential adopters</li>
+                <li>📱 Mobile-friendly dashboard</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 ShelterSync. All rights reserved. Made with ❤️ for dogs.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { registerShelter, loginShelter, resetShelterPassword } from './firebase-config.js';
+
+        // Switch between forms
+        window.switchToRegister = () => {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('forgotForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        };
+
+        window.switchToLogin = () => {
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('forgotForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        };
+
+        window.switchToForgot = () => {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('forgotForm').style.display = 'block';
+        };
+
+        // LOGIN
+        document.getElementById('shelterLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                await loginShelter(email, password);
+                document.getElementById('loginSuccess').textContent = '✅ Login successful! Redirecting...';
+                document.getElementById('loginSuccess').style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = 'shelter-dashboard.html';
+                }, 1500);
+            } catch (error) {
+                document.getElementById('loginError').textContent = '❌ ' + error.message;
+                document.getElementById('loginError').style.display = 'block';
+            }
+        });
+
+        // REGISTER
+        document.getElementById('shelterRegisterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('shelterEmail').value;
+            const password = document.getElementById('shelterPassword').value;
+            const confirmPassword = document.getElementById('shelterConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                document.getElementById('registerError').textContent = '❌ Passwords do not match';
+                document.getElementById('registerError').style.display = 'block';
+                return;
+            }
+
+            try {
+                const shelterInfo = {
+                    name: document.getElementById('shelterName').value,
+                    city: document.getElementById('shelterCity').value,
+                    phone: document.getElementById('shelterPhone').value,
+                    address: document.getElementById('shelterAddress').value,
+                    description: document.getElementById('shelterDescription').value
+                };
+
+                await registerShelter(email, password, shelterInfo);
+                document.getElementById('registerSuccess').textContent = '✅ Account created! Logging in...';
+                document.getElementById('registerSuccess').style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = 'shelter-dashboard.html';
+                }, 1500);
+            } catch (error) {
+                document.getElementById('registerError').textContent = '❌ ' + error.message;
+                document.getElementById('registerError').style.display = 'block';
+            }
+        });
+
+        // FORGOT PASSWORD
+        document.getElementById('shelterForgotForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value;
+
+            try {
+                await resetShelterPassword(email);
+                document.getElementById('forgotSuccess').textContent = '✅ Reset email sent! Check your inbox.';
+                document.getElementById('forgotSuccess').style.display = 'block';
+            } catch (error) {
+                document.getElementById('forgotError').textContent = '❌ ' + error.message;
+                document.getElementById('forgotError').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

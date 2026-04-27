@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Full profile of a shelter.">
+    <title>Shelter Profile - ShelterSync</title>
+    <link rel="stylesheet" href="css/css_style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">🐾</span>
+                <span>ShelterSync</span>
+            </div>
+            
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index" class="nav-link">Home</a></li>
+                <li><a href="adopt" class="nav-link">Adopt</a></li>
+                <li><a href="shelters" class="nav-link">Shelters</a></li>
+                <li><a href="donate" class="nav-link">Donate</a></li>
+                <li><a href="statistics" class="nav-link">Statistics</a></li>
+                <li><a href="blog" class="nav-link">Blog</a></li>
+                <li><a href="about" class="nav-link">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Shelter Profile Section -->
+    <section class="shelter-profile-section">
+        <div class="container">
+            <!-- Loading State -->
+            <div id="loadingState" style="text-align: center; padding: 3rem;">
+                <p style="font-size: 1.5rem;">Loading shelter profile... 🏢</p>
+            </div>
+
+            <!-- Profile Content (Hidden until loaded) -->
+            <div id="profileContent" style="display: none;">
+                
+                <!-- Back Button -->
+                <div style="margin-bottom: 2rem;">
+                    <a href="shelters.html" class="btn btn-secondary">← Back to Shelters</a>
+                </div>
+
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-image">
+                        <img id="shelterImage" src="" alt="Shelter" style="width: 100%; height: 400px; object-fit: cover; border-radius: 12px;">
+                    </div>
+
+                    <div class="profile-info">
+                        <h1 id="shelterName">Shelter Name</h1>
+                        
+                        <div class="profile-location">
+                            <p>📍 <strong id="shelterCity">City</strong></p>
+                            <p> <strong id="dogsAvailable">Dogs</strong> available for adoption</p>
+                        </div>
+
+                        <div style="margin-top: 2rem;">
+                            <a href="#contactSection" class="btn btn-primary" style="width: 100%; display: block; text-align: center; margin-bottom: 0.5rem;">Contact Shelter</a>
+                            <a href="adopt.html" class="btn btn-secondary" style="width: 100%; display: block; text-align: center;">Browse Dogs</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Section -->
+                <section class="profile-section">
+                    <h2>About This Shelter</h2>
+                    <p id="shelterDescription" style="line-height: 1.8; font-size: 1.1rem;">Description goes here...</p>
+                </section>
+
+                <!-- Contact Information Section -->
+                <section class="profile-section" id="contactSection">
+                    <h2>Contact Information</h2>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <h4>📧 Email</h4>
+                            <p><a href="mailto:" id="shelterEmail">email@shelter.com</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>📱 Phone</h4>
+                            <p><a href="tel:" id="shelterPhone">+91 XXXXXXXXXX</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>🌐 Website</h4>
+                            <p><a href="#" id="shelterWebsite" target="_blank">Visit Website</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>📍 Address</h4>
+                            <p id="shelterAddress">Address goes here</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Services Section -->
+                <section class="profile-section">
+                    <h2>Services & Features</h2>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <span class="service-emoji">✅</span>
+                            <p>Adoption Process</p>
+                        </div>
+                        <div class="service-card">
+                            <span class="service-emoji">💉</span>
+                            <p>Health Checks</p>
+                        </div>
+                        <div class="service-card">
+                            <span class="service-emoji">📋</span>
+                            <p>Paperwork</p>
+                        </div>
+                        <div class="service-card">
+                            <span class="service-emoji">💬</span>
+                            <p>Consultation</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Available Dogs Section 
+                <section class="profile-section">
+                    <h2>Available Dogs</h2>
+                    <p>This shelter has <strong id="dogsCount">0</strong> dogs available for adoption.</p>
+                    <a href="adopt.html" class="btn btn-primary" style="margin-top: 1rem;">View All Dogs</a>
+                </section> -->
+
+                
+
+<!-- Donation Section -->
+<section class="profile-section">
+    <h2>Support This Shelter</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 2rem;">Your donation directly helps <strong id="donationShelterName">this shelter</strong> care for rescue dogs</p>
+    
+    <div class="donation-methods" style="margin-bottom: 2rem;">
+        <div class="method-card">
+            <h3> UPI Payment</h3>
+            <p>Fast and secure donation via UPI</p>
+            <button class="btn btn-primary" onclick="donateViaUPI()">Donate via UPI</button>
+        </div>
+        <div class="method-card">
+            <h3> Bank Transfer</h3>
+            <p>Direct bank transfer to shelter's account</p>
+            <button class="btn btn-secondary" onclick="toggleBankDetails()">Show Bank Details</button>
+        </div>
+        <div class="method-card">
+            <h3> General Donation</h3>
+            <p>Support PawAdopt's general shelter fund</p>
+            <a href="donate.html" class="btn btn-secondary">Donate via Donate Page</a>
+        </div>
+    </div>
+
+    <div id="shelterBankDetails" class="bank-details" style="display: none;">
+        <h4>💳 Bank Transfer Details</h4>
+        <p><strong>Account Holder:</strong> <span id="bankAccountHolder">Shelter Name</span></p>
+        <p><strong>Account Number:</strong> <span id="bankAccountNumber">Not provided</span></p>
+        <p><strong>IFSC Code:</strong> <span id="bankIFSC">Not provided</span></p>
+        <p><strong>Bank Name:</strong> <span id="bankName">Not provided</span></p>
+        <p style="margin-top: 1rem; color: #666; font-style: italic;">For more donation options, visit the <a href="donate.html">main Donate page</a></p>
+    </div>
+</section>
+
+
+            <!-- Error State -->
+            <div id="errorState" style="display: none; text-align: center; padding: 3rem;">
+                <p style="font-size: 1.5rem; color: red;">❌ Could not load shelter profile</p>
+                <p><a href="shelters.html" class="btn btn-secondary">Back to Shelters</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="adopt.html">Adopt</a></li>
+                    <li><a href="shelters.html">Shelters</a></li>
+                    <li><a href="donate.html">Donate</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: syncshelter@gmail.com</p>
+                <!--<p>Phone: +91 XXXXXXXXXX</p>-->
+                <p>Contact Page: <a href="about.html#Contact12">Click Here</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="https://www.instagram.com/shelter.sync/" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ShelterSync. All rights reserved. Made with ❤️ for dogs.</p>
+        </div>
+    </footer>
+
+    <script src="js/js_data.js"></script>
+    <script type="module" src="js/js_shelter_profile.js"></script>
+    <script src="js/js_script.js"></script>
+</body>
+</html>

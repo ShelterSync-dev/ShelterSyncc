@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelter Dashboard - ShelterSync</title>
+    <link rel="stylesheet" href="css/css_style.css">
+    <link rel="stylesheet" href="css/css_shelter_dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">🐾</span>
+                <span id="shelterName">ShelterSync Dashboard</span>
+            </div>
+            
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" onclick="switchTab('overview')" class="nav-link active">Overview</a></li>
+                <li><a href="#" onclick="switchTab('dogs')" class="nav-link">Dogs</a></li>
+                <li><a href="#" onclick="switchTab('campaigns')" class="nav-link">Campaigns</a></li>
+                <li><a href="#" onclick="switchTab('analytics')" class="nav-link">Analytics</a></li>
+                <li><a href="#" onclick="switchTab('profile')" class="nav-link">Profile</a></li>
+                <li><a href="#" onclick="logoutShelter()" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" onclick="switchTab('overview')" class="sidebar-item active" data-tab="overview">
+                    <span class="icon">📊</span> Overview
+                </a>
+                <a href="#" onclick="switchTab('dogs')" class="sidebar-item" data-tab="dogs">
+                    <span class="icon">🐕</span> Manage Dogs
+                </a>
+                <a href="#" onclick="switchTab('campaigns')" class="sidebar-item" data-tab="campaigns">
+                    <span class="icon">🚨</span> Campaigns
+                </a>
+                <a href="#" onclick="switchTab('donations')" class="sidebar-item" data-tab="donations">
+                    <span class="icon">💰</span> Donations
+                </a>
+                <a href="#" onclick="switchTab('analytics')" class="sidebar-item" data-tab="analytics">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="#" onclick="switchTab('profile')" class="sidebar-item" data-tab="profile">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+                <a href="#" onclick="logoutShelter()" class="sidebar-item logout">
+                    <span class="icon">🚪</span> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Tab -->
+            <div class="tab-content" id="overview" style="display: block;">
+                <div class="page-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back to your shelter dashboard</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🐕</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Total Dogs</p>
+                            <p class="stat-value" id="statTotalDogs">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Adopted</p>
+                            <p class="stat-value" id="statAdoptedDogs">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚨</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Active Campaigns</p>
+                            <p class="stat-value" id="statActiveCampaigns">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Total Donations</p>
+                            <p class="stat-value" id="statTotalDonations">₹0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="switchTab('dogs')">
+                            <span>➕</span>
+                            <p>Add Dog</p>
+                        </button>
+                        <button class="action-btn" onclick="switchTab('campaigns')">
+                            <span>🚨</span>
+                            <p>Create Campaign</p>
+                        </button>
+                        <button class="action-btn" onclick="switchTab('analytics')">
+                            <span>📊</span>
+                            <p>View Analytics</p>
+                        </button>
+                        <button class="action-btn" onclick="switchTab('profile')">
+                            <span>⚙️</span>
+                            <p>Edit Profile</p>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Recent Activity -->
+                <section class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div id="activityFeed" class="activity-feed">
+                        <p class="loading">Loading activity...</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Dogs Tab -->
+            <div class="tab-content" id="dogs">
+                <div class="page-header">
+                    <h1>Manage Dogs</h1>
+                    <button class="btn btn-primary" onclick="openAddDogModal()">➕ Add New Dog</button>
+                </div>
+
+                <div class="filters-section">
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select id="dogStatusFilter">
+                                <option value="">All Status</option>
+                                <option value="available">Available</option>
+                                <option value="adopted">Adopted</option>
+                                <option value="sick">Sick/Recovery</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Breed</label>
+                            <select id="dogBreedFilter">
+                                <option value="">All Breeds</option>
+                                <option value="Indie">Indie</option>
+                                <option value="Labrador">Labrador</option>
+                                <option value="German Shepherd">German Shepherd</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" onclick="filterDogs()">Apply Filters</button>
+                    </div>
+                </div>
+
+                <div class="dogs-table-container">
+                    <table class="data-table" id="dogsTable">
+                        <thead>
+                            <tr>
+                                <th>Dog Name</th>
+                                <th>Breed</th>
+                                <th>Age</th>
+                                <th>Status</th>
+                                <th>Added Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dogsTableBody">
+                            <tr><td colspan="6" class="loading">Loading dogs...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Campaigns Tab -->
+            <div class="tab-content" id="campaigns">
+                <div class="page-header">
+                    <h1>Emergency Campaigns</h1>
+                    <button class="btn btn-primary" onclick="openCreateCampaignModal()">🚨 Create Campaign</button>
+                </div>
+
+                <div class="campaigns-grid" id="campaignsGrid">
+                    <p class="loading">Loading campaigns...</p>
+                </div>
+            </div>
+
+            <!-- Donations Tab -->
+            <div class="tab-content" id="donations">
+                <div class="page-header">
+                    <h1>Recent Donations</h1>
+                </div>
+
+                <div class="donations-table-container">
+                    <table class="data-table" id="donationsTable">
+                        <thead>
+                            <tr>
+                                <th>Campaign</th>
+                                <th>Donor</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donationsTableBody">
+                            <tr><td colspan="5" class="loading">Loading donations...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div class="tab-content" id="analytics">
+                <div class="page-header">
+                    <h1>Analytics & Insights</h1>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>🐕 Dogs by Breed</h3>
+                        <canvas id="breedsChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>📊 Adoption Status</h3>
+                        <canvas id="adoptionChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>💰 Fundraising Progress</h3>
+                        <canvas id="fundraiserChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>📈 Donation Trends</h3>
+                        <canvas id="donationTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div class="tab-content" id="profile">
+                <div class="page-header">
+                    <h1>Shelter Settings</h1>
+                </div>
+
+                <div class="profile-container">
+                    <form id="profileForm">
+                        <div class="form-section">
+                            <h2>Basic Information</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Shelter Name</label>
+                                    <input type="text" id="profileName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" id="profileCity" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profileEmail" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" id="profilePhone">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Address</label>
+                                <textarea id="profileAddress" rows="2"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>About Shelter</label>
+                                <textarea id="profileDescription" rows="4"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Dog Modal -->
+    <div class="modal" id="addDogModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('addDogModal')">&times;</span>
+            <h2>Add New Dog</h2>
+            <form id="addDogForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Dog Name *</label>
+                        <input type="text" id="dogName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Breed *</label>
+                        <input type="text" id="dogBreed" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age *</label>
+                        <input type="text" id="dogAge" placeholder="e.g., 2 years" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select id="dogGender" required>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="dogDescription" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Status *</label>
+                    <select id="dogStatus" required>
+                        <option value="available">Available</option>
+                        <option value="sick">Sick/Recovery</option>
+                        <option value="adopted">Adopted</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Dog</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Campaign Modal -->
+    <div class="modal" id="createCampaignModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('createCampaignModal')">&times;</span>
+            <h2>🚨 Create Emergency Campaign</h2>
+            <form id="createCampaignForm">
+                <div class="form-group">
+                    <label>Campaign Title *</label>
+                    <input type="text" id="campaignTitle" placeholder="e.g., Emergency Medical Fund" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="campaignDescription" placeholder="Explain why funds are needed..." rows="4" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Goal Amount (₹) *</label>
+                        <input type="number" id="campaignGoal" placeholder="50000" min="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Urgency Level *</label>
+                        <select id="campaignUrgency" required>
+                            <option value="critical">🔴 Critical</option>
+                            <option value="high">🟠 High</option>
+                            <option value="medium">🟡 Medium</option>
+                            <option value="low">🟢 Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Deadline (Days)</label>
+                    <input type="number" id="campaignDeadline" placeholder="30" min="1">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Create Campaign</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 ShelterSync. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js_shelter_dashboard.js"></script>
+</body>
+</html>
